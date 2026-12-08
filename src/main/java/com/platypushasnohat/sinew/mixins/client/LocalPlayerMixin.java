@@ -37,13 +37,21 @@ public class LocalPlayerMixin {
         return false;
     }
 
-    @ModifyConstant(method = "aiStep", constant = @Constant(floatValue = 0.2F, ordinal = 0))
+    @ModifyConstant(
+        method = "aiStep",
+        constant = @Constant(floatValue = 0.2F, ordinal = 0),
+        require = 0
+    )
     private float sinew$moveFasterWhileUsingItemLeft(float value) {
         LocalPlayer player = (LocalPlayer) (Object) this;
         return this.sinew$getUsedItemMovementMultiplier(player, value);
     }
-
-    @ModifyConstant(method = "aiStep", constant = @Constant(floatValue = 0.2F, ordinal = 1))
+    
+    @ModifyConstant(
+        method = "aiStep",
+        constant = @Constant(floatValue = 0.2F, ordinal = 1),
+        require = 0
+    )
     private float sinew$moveFasterWhileUsingItemForward(float value) {
         LocalPlayer player = (LocalPlayer) (Object) this;
         return this.sinew$getUsedItemMovementMultiplier(player, value);
